@@ -43,7 +43,7 @@ async function live(){
   }
   $('#lvd').innerHTML=`<small>Discord</small><div class="st"><i style="background:${col}"></i>${d.discord_status}</div>`+(g?`<div class="sp-row">${img?`<img src="${img}" alt="">`:'<div class="gm">🎮</div>'}<div><b>${g.name}</b><p>${g.details||g.state||'Playing now'}</p></div></div>`:`<p>Not playing anything right now</p>`);
   const s=d.spotify;
-  $('#lvs').innerHTML=s?`<small>Spotify</small><div class="sp-row"><img src="${s.album_art_url}" alt=""><div><b>${s.song}</b><p>${s.artist}</p></div></div>`:`<small>Spotify</small><p>Not listening right now</p>`;
+    $('#lvs').innerHTML=s?`<small>Spotify<span class="eq"><i></i><i></i><i></i></span></small><div class="sp-row"><img src="${s.album_art_url}" alt=""><div><b>${s.song}</b><p>${s.artist}</p></div></div>`:`<small>Spotify</small><p>Not listening right now</p>`;
  }catch(e){}
 }
 live();setInterval(live,15000);
@@ -92,6 +92,7 @@ $$('[data-n]').forEach(el=>{const t={v:0};gsap.to(t,{v:+el.dataset.n,duration:2,
 gsap.from('.card',{y:80,opacity:0,stagger:.12,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#sk',start:'top 80%'}});
 $$('.fg').forEach(c=>gsap.to(c,{strokeDashoffset:113.1*(1-c.dataset.p/100),duration:1.8,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 90%'}}));
 gsap.from('.pc',{y:80,opacity:0,stagger:.15,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#pets',start:'top 70%'}});
+gsap.from('.lc',{y:60,opacity:0,stagger:.15,duration:1,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.lv',start:'top 85%'}});
 /* timeline */
 gsap.to('#fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 60%',end:'bottom 60%',scrub:true}});
 $$('.ti').forEach(el=>gsap.from(el.children,{x:-40,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}}));
