@@ -29,6 +29,24 @@ function split(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span
 const tick=()=>{$('#clock').textContent='Local time '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
 $('#cf').addEventListener('submit',e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry from '+$('#fn').value)}&body=${encodeURIComponent($('#fm').value+'\n\n— '+$('#fn').value+' ('+$('#fe').value+')')}`});
 $('#mail').addEventListener('click',async e=>{const b=e.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(()=>b.textContent=t,1600)}catch(x){location.href='mailto:'+t}});
+const UID="976822710892109884";
+async function live(){
+ try{
+  const d=(await (await fetch('https://api.lanyard.rest/v1/users/'+UID)).json()).data;
+  const col={online:'#3ba55d',idle:'#faa61a',dnd:'#ed4245',offline:'#747f8d'}[d.discord_status];
+  const g=d.activities.find(a=>a.type===0);
+    let img='';
+  if(g){
+   const a=g.assets&&g.assets.large_image;
+   if(a) img=a.startsWith('mp:external/')?'https://media.discordapp.net/external/'+a.slice(12):`https://cdn.discordapp.com/app-assets/${g.application_id}/${a}.png`;
+   else if(g.application_id){try{const r=await (await fetch('https://discord.com/api/v9/applications/'+g.application_id+'/rpc')).json();if(r.icon)img=`https://cdn.discordapp.com/app-icons/${g.application_id}/${r.icon}.png`}catch(e){}}
+  }
+  $('#lvd').innerHTML=`<small>Discord</small><div class="st"><i style="background:${col}"></i>${d.discord_status}</div>`+(g?`<div class="sp-row">${img?`<img src="${img}" alt="">`:'<div class="gm">🎮</div>'}<div><b>${g.name}</b><p>${g.details||g.state||'Playing now'}</p></div></div>`:`<p>Not playing anything right now</p>`);
+  const s=d.spotify;
+  $('#lvs').innerHTML=s?`<small>Spotify</small><div class="sp-row"><img src="${s.album_art_url}" alt=""><div><b>${s.song}</b><p>${s.artist}</p></div></div>`:`<small>Spotify</small><p>Not listening right now</p>`;
+ }catch(e){}
+}
+live();setInterval(live,15000);
 if(!window.gsap){$('#pre').remove()}else{
 gsap.registerPlugin(ScrollTrigger);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

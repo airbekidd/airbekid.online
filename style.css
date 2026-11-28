@@ -1412,3 +1412,164 @@ footer {
         opacity: 1
     }
 }
+
+.lv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    padding: 40px 0
+}
+
+.lc {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01))
+}
+
+.lc small {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--mut)
+}
+
+.lc p {
+    color: var(--mut);
+    margin-top: 6px
+}
+
+.lc b {
+    color: var(--fg)
+}
+
+.st {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+    text-transform: capitalize;
+    font-size: 1.2rem
+}
+
+.st i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%
+}
+
+.sp-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 10px
+}
+
+.sp-row img {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px
+}
+
+.gm {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    background: rgba(255, 255, 255, .08)
+}
+
+.lc {
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), border-color .3s, box-shadow .3s
+}
+
+.lc:hover {
+    transform: translateY(-6px);
+    border-color: var(--acc);
+    box-shadow: 0 18px 50px -20px var(--acc)
+}
+
+.st i {
+    position: relative
+}
+
+.st i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: lvping 1.6s ease-out infinite
+}
+
+@keyframes lvping {
+    to {
+        transform: scale(2.8);
+        opacity: 0
+    }
+}
+
+#lvs .sp-row img {
+    border-radius: 50%;
+    animation: lvspin 8s linear infinite
+}
+
+@keyframes lvspin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+#lvd .sp-row img,
+#lvd .gm {
+    animation: lvfloat 2.5s ease-in-out infinite alternate
+}
+
+@keyframes lvfloat {
+    to {
+        transform: translateY(-6px)
+    }
+}
+
+.eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    margin-left: 8px;
+    vertical-align: middle
+}
+
+.eq i {
+    width: 3px;
+    background: var(--acc);
+    border-radius: 2px;
+    animation: lveq 1s ease-in-out infinite alternate
+}
+
+.eq i:nth-child(2) {
+    animation-delay: -.3s
+}
+
+.eq i:nth-child(3) {
+    animation-delay: -.6s
+}
+
+@keyframes lveq {
+    from {
+        height: 3px
+    }
+
+    to {
+        height: 12px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .lc * {
+        animation: none !important
+    }
+}
