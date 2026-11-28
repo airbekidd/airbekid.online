@@ -27,7 +27,19 @@ $$('.pc').forEach(c=>c.addEventListener('click',e=>{c.classList.add('say');clear
 function split(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${c}</span>`).join('')}</span>`).join(' ');return $$('.c',el)}
 /* clock + form + copy (work without GSAP) */
 const tick=()=>{$('#clock').textContent='Local time '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
-$('#cf').addEventListener('submit',e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry from '+$('#fn').value)}&body=${encodeURIComponent($('#fm').value+'\n\n— '+$('#fn').value+' ('+$('#fe').value+')')}`});
+const KEY="493236cf-4526-43ab-b9e5-277e0fc422e7";
+$('#cf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=e.currentTarget,b=$('button',f),t=b.textContent;
+ b.textContent='Sending…';b.disabled=true;
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'New message from '+$('#fn').value,name:$('#fn').value,email:$('#fe').value,message:$('#fm').value,message:$('#fm').value,botcheck:$('#bc').checked})});
+  const j=await r.json();
+  if(!j.success)throw 0;
+  b.textContent='Sent ✓ Thank you!';f.reset();
+ }catch(x){b.textContent='Failed — try again'}
+ setTimeout(()=>{b.textContent=t;b.disabled=false},3000);
+});
 $('#mail').addEventListener('click',async e=>{const b=e.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(()=>b.textContent=t,1600)}catch(x){location.href='mailto:'+t}});
 const UID="976822710892109884";
 async function live(d){

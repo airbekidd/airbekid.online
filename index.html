@@ -71,7 +71,13 @@
   <h2 class="big sp" style="margin-top:24px">Let’s Be Friends.</h2>
   <button class="mail mag" id="mail" data-cur="Copy"></button>
   <div class="soc"></div>
-  <form class="cf" id="cf"><input id="fn" placeholder="Your name" required><input id="fe" type="email" placeholder="Your email" required><textarea id="fm" placeholder="Say hi, or tell me your favourite song…" required></textarea><button class="btn pri mag" type="submit">Send message →</button></form>
+  <form class="cf" id="cf">
+  <input type="checkbox" id="bc" style="display:none" tabindex="-1" autocomplete="off">
+  <input id="fn" placeholder="Your name" required>
+  <input id="fe" type="email" placeholder="Your Gmail address" required pattern="[A-Za-z0-9.]{6,30}@gmail\.com" title="Please enter a valid Gmail address, like name@gmail.com">
+  <textarea id="fm" placeholder="Say hi, or tell me your favourite song…" required></textarea>
+  <button class="btn pri mag" type="submit">Send message</button>
+</form>
   <footer><span>RAM RAM</span><span id="clock"></span><a href="#hero" data-cur="">Back to top ↑</a></footer>
 </div></section>
 
