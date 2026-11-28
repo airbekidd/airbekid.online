@@ -65,7 +65,7 @@ if(m.op===1){w.send(JSON.stringify({op:2,d:{subscribe_to_id:UID}}));hb=setInterv
 if(m.op===0)live(m.d)};
 w.onclose=()=>{clearInterval(hb);setTimeout(ws,3000)}}
 ws();
-const VK="dansh-gaur-portfolio-visits";
+const VK="dansh-gaur-site-7391-visits";
 async function visits(){
  try{
   const seen=localStorage.getItem('counted');
