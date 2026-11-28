@@ -30,9 +30,9 @@ const tick=()=>{$('#clock').textContent='Local time '+new Date().toLocaleTimeStr
 $('#cf').addEventListener('submit',e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry from '+$('#fn').value)}&body=${encodeURIComponent($('#fm').value+'\n\n— '+$('#fn').value+' ('+$('#fe').value+')')}`});
 $('#mail').addEventListener('click',async e=>{const b=e.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(()=>b.textContent=t,1600)}catch(x){location.href='mailto:'+t}});
 const UID="976822710892109884";
-async function live(){
+async function live(d){
  try{
-  const d=(await (await fetch('https://api.lanyard.rest/v1/users/'+UID)).json()).data;
+    d=d||(await (await fetch('https://api.lanyard.rest/v1/users/'+UID)).json()).data;
   const col={online:'#3ba55d',idle:'#faa61a',dnd:'#ed4245',offline:'#747f8d'}[d.discord_status];
   const g=d.activities.find(a=>a.type===0);
     let img='';
@@ -47,6 +47,12 @@ async function live(){
  }catch(e){}
 }
 live();setInterval(live,15000);
+function ws(){const w=new WebSocket('wss://api.lanyard.rest/socket');let hb;
+w.onmessage=e=>{const m=JSON.parse(e.data);
+if(m.op===1){w.send(JSON.stringify({op:2,d:{subscribe_to_id:UID}}));hb=setInterval(()=>w.send(JSON.stringify({op:3})),m.d.heartbeat_interval)}
+if(m.op===0)live(m.d)};
+w.onclose=()=>{clearInterval(hb);setTimeout(ws,3000)}}
+ws();
 if(!window.gsap){$('#pre').remove()}else{
 gsap.registerPlugin(ScrollTrigger);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
