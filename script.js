@@ -65,6 +65,17 @@ if(m.op===1){w.send(JSON.stringify({op:2,d:{subscribe_to_id:UID}}));hb=setInterv
 if(m.op===0)live(m.d)};
 w.onclose=()=>{clearInterval(hb);setTimeout(ws,3000)}}
 ws();
+const VK="dansh-gaur-portfolio-visits";
+async function visits(){
+ try{
+  const seen=localStorage.getItem('counted');
+  const r=await fetch('https://countapi.mileshilliard.com/api/v1/'+(seen?'get/':'hit/')+VK);
+  const j=await r.json();
+  if(!seen)localStorage.setItem('counted','1');
+  $('#vc').textContent=Number(j.value).toLocaleString();
+ }catch(e){$('#vw').style.display='none'}
+}
+visits();
 if(!window.gsap){$('#pre').remove()}else{
 gsap.registerPlugin(ScrollTrigger);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

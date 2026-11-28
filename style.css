@@ -1573,5 +1573,39 @@ footer {
         animation: none !important
     }
 }
-@media(max-width:800px){.imgbox{aspect-ratio:9/16;max-height:80vh}}
 
+@media(max-width:800px) {
+    .imgbox {
+        aspect-ratio: 9/16;
+        max-height: 80vh
+    }
+}
+
+.vw {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px
+}
+
+.vw svg {
+    width: 18px;
+    height: 18px;
+    animation: eyeblink 5s infinite
+}
+
+.vw b {
+    color: var(--fg)
+}
+
+@keyframes eyeblink {
+
+    0%,
+    92%,
+    100% {
+        transform: scaleY(1)
+    }
+
+    96% {
+        transform: scaleY(.1)
+    }
+}
