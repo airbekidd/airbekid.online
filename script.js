@@ -97,6 +97,8 @@ if(hr>=22||hr<6||location.search.includes('night')){
  document.body.classList.add('night');
  $$('#hp,.pc').forEach(box=>[0,1,2].forEach(i=>{const z=document.createElement('span');z.className='zz';z.textContent=i<2?'z':'Z';z.style.cssText=`animation-delay:${i}s;font-size:${18+i*6}px;margin-left:${i*12}px`;box.appendChild(z)}));
 }
+const T0=document.title;
+document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back 🐱':T0});
 if(!window.gsap){$('#pre').remove()}else{
 gsap.registerPlugin(ScrollTrigger);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
