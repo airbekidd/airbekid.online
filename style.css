@@ -1609,3 +1609,85 @@ footer {
         transform: scaleY(.1)
     }
 }
+
+.monkey {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    transform: none;
+    animation: none !important;
+    z-index: 9999;
+    pointer-events: none
+}
+
+.monkey img {
+    height: 120px;
+    width: auto;
+    display: block;
+    image-rendering: pixelated;
+    transform: none
+}
+
+.night .pet .eyes {
+    animation: none;
+    transform: scaleY(.12)
+}
+
+.night .pet .tail,
+.night .dog .tongue {
+    animation: none
+}
+
+.night .dog .head {
+    animation: none;
+    transform: rotate(8deg)
+}
+
+.night .cat .head {
+    transform: translateY(10px)
+}
+
+.night .pets .pet,
+.night .pc .pet {
+    animation-duration: 7s
+}
+
+.zz {
+    position: absolute;
+    left: 55%;
+    top: 25%;
+    color: var(--acc);
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    animation: zz 3s ease-in infinite
+}
+
+.pc .zz {
+    top: 90px;
+    left: 58%
+}
+
+@keyframes zz {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.6)
+    }
+
+    20% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(24px, -70px) scale(1.2)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .zz {
+        display: none
+    }
+}
+@media(max-width:600px){.monkey img{height:90px}}
