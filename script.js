@@ -20,7 +20,7 @@ $('#mail').textContent=EMAIL;
 $('.soc').innerHTML=Object.entries(SOC).map(([n,u],i)=>`<a class="btn mag" href="${u}" target="_blank" rel="noopener">${[IC.ig,IC.yt,IC.sp][i]}${n} ↗</a>`).join('');
 $$('[data-copy]').forEach(a=>a.addEventListener('click',async()=>{const t=a.textContent;try{await navigator.clipboard.writeText(a.dataset.copy);a.textContent='Copied ✓';setTimeout(()=>a.textContent=t,1600)}catch(x){}}));
 /* pets */
-$('#hp').innerHTML=CAT+DOG;$('#cs').innerHTML=CAT;$('#ds').innerHTML=DOG;
+$('#hp').innerHTML=CAT+DOG;
 $('#paws').innerHTML=Array.from({length:18},(_,i)=>`<svg style="animation-delay:${i*.22}s"><use href="#paw"/></svg>`).join('');
 $$('.pc').forEach(c=>c.addEventListener('click',e=>{c.classList.add('say');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('say'),1400);const r=c.getBoundingClientRect();for(let i=0;i<7;i++){const h=document.createElement('span');h.className='heart';h.textContent=c.dataset.e;h.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--dx:${(Math.random()-.5)*120}px`;c.appendChild(h);setTimeout(()=>h.remove(),1300)}}));
 /* helpers */
